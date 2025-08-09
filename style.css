@@ -1,0 +1,32 @@
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+:root{
+  --bg:#0b0b13; --panel:#11111c; --ink:#e7e7f7; --muted:#9aa0b4;
+  --accent:#75e3ff; --primary:#6dfcb4; --danger:#ff6b6b; --glow:0 0 24px rgba(109,252,180,0.35);
+}
+body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Arial; color:var(--ink); background:radial-gradient(1200px 1200px at 80% 10%,#121228 0%,#0b0b13 60%);}
+#app{display:grid; grid-template-rows:auto 1fr auto; min-height:100vh}
+.topbar{display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:linear-gradient(180deg,#121224,transparent)}
+.brand{display:flex; align-items:center; gap:10px; letter-spacing:.3px; font-weight:700}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(45deg,var(--primary),var(--accent)); box-shadow:0 0 12px rgba(117,227,255,.7)}
+.nav{display:flex; gap:8px}
+.btn{background:var(--panel);color:var(--ink);border:1px solid rgba(255,255,255,.08);padding:10px 14px;border-radius:12px;cursor:pointer; transition:.2s; backdrop-filter:saturate(1.2) blur(6px)}
+.btn:hover{transform:translateY(-1px); box-shadow:var(--glow)}
+.btn.ghost{background:transparent}
+.btn.primary{background:linear-gradient(180deg,var(--primary),#3be09a); color:#0b1411; font-weight:700}
+.btn.accent{background:linear-gradient(180deg,var(--accent),#25b8da); color:#001217; font-weight:700}
+.main{display:grid; place-items:center; padding:16px}
+#game{width:min(100%,600px); height:auto; background:radial-gradient(500px 800px at 50% 20%,#15152a 0%,#0f0f1a 60%); border:1px solid rgba(255,255,255,.08); border-radius:24px; box-shadow:0 10px 40px rgba(0,0,0,.5);}
+.hud{margin-top:14px; display:flex; flex-direction:column; gap:10px; width:min(100%,600px)}
+.hud-row{display:flex; gap:10px; flex-wrap:wrap}
+.card{flex:1; background:linear-gradient(180deg,#121225,#0f0f1a); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:10px 12px}
+.card.stat label{display:block; font-size:12px; color:var(--muted)}
+.card.stat span{font-weight:800; font-size:18px}
+.footer{display:flex; justify-content:space-between; padding:12px 16px; color:var(--muted)}
+.byline{text-transform:lowercase; letter-spacing:.8px}
+.dialog::backdrop{background:rgba(0,0,0,.6); backdrop-filter:blur(3px)}
+.dialog{max-width:640px; width:92vw; border-radius:16px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(180deg,#141427,#0f0f1a); color:var(--ink); padding:18px}
+.field{margin:12px 0}
+.field label{display:block; margin-bottom:6px; color:var(--muted)}
+.row{display:flex; gap:10px; justify-content:flex-end}
+/* Mobile safe area */
+@supports(padding:max(0px)){ .topbar{padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right));} }

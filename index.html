@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aether Shift — Premium PWA Arcade</title>
+  <meta name="theme-color" content="#0f0f1a"/>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="description" content="Aether Shift: a high-gloss, premium, offline-ready arcade where time bends and combos climb." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="logo-dot"></span> Aether Shift</div>
+      <nav class="nav">
+        <button id="btn-install" class="btn ghost">Install</button>
+        <button id="btn-help" class="btn ghost">Rules</button>
+        <button id="btn-settings" class="btn ghost">Settings</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <canvas id="game" width="1080" height="1920"></canvas>
+
+      <section class="hud" id="hud">
+        <div class="hud-row">
+          <div class="card stat"><label>Score</label><span id="score">0</span></div>
+          <div class="card stat"><label>Combo</label><span id="combo">x1.0</span></div>
+          <div class="card stat"><label>Time</label><span id="time">60.0</span></div>
+          <div class="card stat"><label>Best</label><span id="best">0</span></div>
+        </div>
+        <div class="hud-row">
+          <button id="btn-play" class="btn primary">Play</button>
+          <button id="btn-pause" class="btn">Pause</button>
+          <button id="btn-slowmo" class="btn accent">Aether Shift</button>
+        </div>
+      </section>
+
+      <dialog id="dlg-help" class="dialog">
+        <h2>Rules — How to Win</h2>
+        <ol>
+          <li><strong>Move</strong>: WASD / Arrow keys (desktop) or drag joystick (mobile).</li>
+          <li><strong>Collect</strong> glowing <em>Shards</em> to gain points. Chain pickups to grow your <em>Combo</em>.</li>
+          <li><strong>Avoid</strong> red sentries. Colliding drops your combo and time.</li>
+          <li><strong>Aether Shift</strong> slows time for 3s. Recharges over 10s. Use it to thread gaps.</li>
+          <li><strong>Timer</strong> starts at 60s. Pickups add +1.5s; hits subtract −3s. Survive and maximize score.</li>
+        </ol>
+        <p>Install as an app, works offline, no ads, silky 60fps on modern devices.</p>
+        <button class="btn primary" id="btn-close-help">Close</button>
+      </dialog>
+
+      <dialog id="dlg-settings" class="dialog">
+        <h2>Settings</h2>
+        <div class="field">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="sfx" checked> Sound FX</label>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="shadows" checked> Soft Shadows</label>
+        </div>
+        <div class="row">
+          <button class="btn" id="btn-reset">Reset Best</button>
+          <button class="btn primary" id="btn-close-settings">Close</button>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="footer">
+      <div>© 2025 Aether Shift • High‑gloss premium arcade</div>
+      <div class="byline">by nirnay joshi</div>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
